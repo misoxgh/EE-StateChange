@@ -64,11 +64,17 @@ public class MainActivity extends AppCompatActivity {
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         Log.i(TAG, "OnSaveInstanceState");
+
+        CharSequence userText = binding.editText.getText();
+        outState.putCharSequence("savedText", userText);
     }
 
     @Override
     protected void onRestoreInstanceState(@NonNull Bundle SavedInstanceState) {
         super.onRestoreInstanceState(SavedInstanceState);
         Log.i(TAG, "OnRestoreInstanceState");
+
+        CharSequence userText = SavedInstanceState.getCharSequence("savedText");
+        binding.editText.setText(userText);
     }
 }
