@@ -1,14 +1,16 @@
 package com.ebookfrenzy.statechange;
 
-import android.os.Bundle;
-
-
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.ebookfrenzy.statechange.databinding.ActivityMainBinding;
 import android.util.Log;
 import androidx.annotation.NonNull;
 import android.view.View;
+import android.os.Bundle;
+
+import java.util.Locale;
+
+import com.ebookfrenzy.statechange.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -43,12 +45,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        Log.i(TAG, getString(R.string.ondestroy));
-    }
-
-    @Override
     protected void onRestart() {
         super.onRestart();
         Log.i(TAG, "onRestart");
@@ -63,18 +59,19 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        Log.i(TAG, "OnSaveInstanceState");
+        Log.i(TAG, "onSaveInstanceState");
 
         CharSequence userText = binding.editText.getText();
         outState.putCharSequence("savedText", userText);
+
     }
 
     @Override
-    protected void onRestoreInstanceState(@NonNull Bundle SavedInstanceState) {
-        super.onRestoreInstanceState(SavedInstanceState);
-        Log.i(TAG, "OnRestoreInstanceState");
+    protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        Log.i(TAG, "onRestoreInstanceState");
 
-        CharSequence userText = SavedInstanceState.getCharSequence("savedText");
+        CharSequence userText = savedInstanceState.getCharSequence("savedText");
         binding.editText.setText(userText);
     }
 }
